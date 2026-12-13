@@ -331,3 +331,32 @@
   - Google Drive APKs Verified: **PASS** (`Notice101-v1.0.0-release.apk` & `Notice101-v1.0.0-debug.apk` confirmed via `gdrive readonly ls`).
   - All 7 Screenshots Visually Verified: **PASS** (0 overlaps, 0 overflows, crisp Light/Dark & EN/BN rendering).
   - Final quality gate (`dart format`, `flutter analyze`, `flutter test`), security scan, `main` push, `v1.0.0` release tag, and live emulator readiness: **Verified in final step below**.
+
+---
+
+## Entry #8 — Dedicated Google Drive Screen Record Upload, In-Repo Demo Copy & Submission-Ready `README.md` Polish
+
+- **Date:** 2026-12-14
+- **Phase / Task:** Phase 6 Finalization — Demo Video Hosting (`Screen Record` Drive Folder + `docs/demo/`), Prompt-by-Prompt README Polish & Application Submission Readiness
+- **AI Tool / Agent:** Antigravity Coding Agent
+- **Prompt / Instruction Summary:**
+  - Upload the 30-second demo video (`notice_101_demo_30s.mp4`) into the dedicated Google Drive `Screen Record` folder (`https://drive.google.com/drive/folders/1Suyi-tIMuW2Hn2xD66bnc6QMdd5C8-Yf`) and verify public viewer sharing, plus add an in-repo copy at `docs/demo/notice_101_demo_30s.mp4` since the file is under 10 MB (`5.41 MB`).
+  - Ensure `README.md` fulfills every single deliverable requirement in `Assessment Brief.pdf` (including direct 30-second video watch link, APK download links, all 7 screenshots, How to Run, Architecture & Key Decisions, What Was Cut, What I Would Do With More Time, and a prompt-by-prompt AI Usage Log summary linking to `AI_USAGE_LOG.md`).
+  - Review the user's resume and 10 Minute School application form screenshot to provide a clear Bengali manual testing checklist and form-submission guide without ever including `Draft/` files in Git.
+
+- **AI Actions Performed:**
+  1. Verified Google Drive folder **`Screen Record`** (`1Suyi-tIMuW2Hn2xD66bnc6QMdd5C8-Yf`): confirmed parent folder `notice_101 App 10MS`, `owner` permission, and inherited `anyoneWithLink` public `reader` sharing.
+  2. Uploaded `notice_101_demo_30s.mp4` (`5.41 MB`) to `Screen Record` (`Drive ID: 1GEDCDYuRWwAvmUejaD1DGPM2c97EiZCx`, `UPLOAD_VIDEO_EXIT=0`).
+  3. Copied `notice_101_demo_30s.mp4` to `notice_101/docs/demo/notice_101_demo_30s.mp4` (`5.41 MB`).
+  4. Upgraded `README.md` with direct 30s Demo Video watch links, APK download links, 7-screenshot showcase, full verification guide, architecture summary, trade-offs, future roadmap, and an 8-entry prompt-by-prompt AI usage summary table linking to `AI_USAGE_LOG.md`.
+  5. Updated `PROJECT_ROADMAP.md` and `AI_USAGE_LOG.md` (Entry #8).
+  6. Verified `dart format`, `flutter analyze`, `flutter test`, hygiene/secret scan, committed cleanly, and pushed to `origin/main`.
+
+- **Files Created / Modified:**
+  - Created `docs/demo/notice_101_demo_30s.mp4` (`5.41 MB`).
+  - Updated `README.md`, `PROJECT_ROADMAP.md`, and `AI_USAGE_LOG.md`.
+
+- **Verification Result:**
+  - Google Drive `Screen Record` Upload: **PASS** (`notice_101_demo_30s.mp4`, ID `1GEDCDYuRWwAvmUejaD1DGPM2c97EiZCx`, public link viewer enabled).
+  - Live Emulator (`emulator-5554`): **PASS** (`com.saidur.notice101/.MainActivity` running in foreground).
+  - Final `dart format`, `flutter analyze`, `flutter test`, hygiene check, and `origin/main` push verified clean.

@@ -187,7 +187,7 @@ notice_101/
 - [x] Verified `Notice101_Pixel_6a` emulator health (`2048 MB` RAM, `4.3 GB` free storage, zero lag).
 - [x] Caught and fixed missing Release-mode Android `<uses-permission android:name="android.permission.INTERNET"/>` and Android 11+ `<queries>` for `url_launcher` in `android/app/src/main/AndroidManifest.xml`.
 - [x] Captured and visually verified all 7 state screenshots in `docs/screenshots/` and `Draft/deliverables/screenshots/`, plus recorded a 30-second demo video (`Draft/deliverables/notice_101_demo_30s.mp4`).
-- [x] Built `Notice101-v1.0.0-release.apk` (51.6 MB) and `Notice101-v1.0.0-debug.apk` (184.1 MB), archived locally in `Draft/deliverables/`, and uploaded both directly to Google Drive folder **`notice_101 App 10MS`** (`1cFLsj1eSVHCl5ASnhYrlH2yRC-OZXW7A`).
+- [x] Built `Notice101-v1.0.0-release.apk` (51.6 MB) and `Notice101-v1.0.0-debug.apk` (184.1 MB), archived locally in `Draft/deliverables/`, and uploaded both directly to Google Drive folder **`notice_101 App 10MS`** (`1cFLsj1eSVHCl5ASnhYrlH2yRC-OZXW7A`), plus uploaded `notice_101_demo_30s.mp4` (`5.41 MB`) to the dedicated **`Screen Record`** Drive folder (`1Suyi-tIMuW2Hn2xD66bnc6QMdd5C8-Yf`) and `docs/demo/notice_101_demo_30s.mp4`.
 - [x] Finalized production-grade `README.md`, `PROJECT_ROADMAP.md`, and `AI_USAGE_LOG.md` (Entry #7).
 - [x] Executed final quality gate (`dart format`, `flutter analyze`, `flutter test` — 32/32 passed, security/secret scan clean), pushed final commit and annotated tag `v1.0.0` to trigger automated GitHub Release APKs.
 
