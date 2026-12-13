@@ -291,3 +291,43 @@
   - `flutter analyze`: **PASS** (`No issues found!`).
   - `flutter test -r expanded`: **PASS** (`32/32` tests passed — 10 Data/MockAdapter + 3 Domain/JSON + 9 Controller/State + 8 Full Screen Widget + 2 Smoke/Theme tests).
   - Live Emulator Run (`flutter run -d emulator-5554` on `Notice101_Pixel_6a`): **PASS** (APK built & installed cleanly, visually verified via live screenshot, 0 exceptions, 0 RenderFlex overflows; emulator kept running live).
+
+---
+
+## Entry #7 — Final Verification, Release APK Fix, 7 Screenshots, 30s Demo Video, Google Drive Upload, Final README & `v1.0.0` GitHub Release
+
+- **Date:** 2026-12-14
+- **Phase / Task:** Phase 6 (Step 6) — Final Deliverables, Live Release APK Verification, Media Capture, Google Drive Upload & `v1.0.0` Release
+- **AI Tool / Agent:** Antigravity Coding Agent
+- **Prompt / Instruction Summary:**
+  - Verify lightweight emulator `Notice101_Pixel_6a` (`2048 MB` RAM, ample free storage) and ensure the latest app runs smoothly.
+  - Capture 7 clean UI screenshots (`01_loading_skeleton.png` through `07_dark_mode_bangla.png`) saved to both `notice_101/docs/screenshots/` and `Draft/deliverables/screenshots/`, plus record a 30-second demo video (`Draft/deliverables/notice_101_demo_30s.mp4`).
+  - Build `Notice101-v1.0.0-release.apk` and `Notice101-v1.0.0-debug.apk`, upload both directly to Google Drive folder `notice_101 App 10MS` (`1cFLsj1eSVHCl5ASnhYrlH2yRC-OZXW7A`), and archive locally in `Draft/deliverables/` (never committing `.apk` binaries to Git).
+  - Finalize `README.md` (with APK links, screenshots gallery, How to Run, Architecture & Key Decisions, What Was Cut, What I Would Do With More Time, and AI Usage Log), `PROJECT_ROADMAP.md`, and `AI_USAGE_LOG.md` (Entry #7).
+  - Run final quality & security gates (`dart format`, `flutter analyze`, `flutter test`, secret scan), commit, push `main`, push annotated tag `v1.0.0` to trigger GitHub Actions Release APKs, and keep the app ready on `Notice101_Pixel_6a`.
+
+- **AI Actions Performed:**
+  1. Verified `emulator-5554` (`Notice101_Pixel_6a`): `2048 MB` RAM, `4` vCPUs, WHPX GPU `auto`, `4.3 GB` free on `/data` (24% used).
+  2. Built Debug & Release APKs and installed `Notice101-v1.0.0-release.apk` directly on `emulator-5554` to test the real production artifact before shipping.
+  3. **Critical Release-Mode Catch & Fix:** Visual verification of the Release APK immediately caught that `android/app/src/main/AndroidManifest.xml` lacked `<uses-permission android:name="android.permission.INTERNET"/>` (present only in `debug/AndroidManifest.xml`), causing DNS connectivity checks in release mode to report offline, and lacked Android 11+ `<queries>` for `https`/`http` intents needed by `url_launcher`. Added both to `main/AndroidManifest.xml`, rebuilt Release & Debug APKs, and verified live on `emulator-5554`.
+  4. Captured and visually inspected all 7 screenshots (`01`–`07`) across every state, re-capturing `#05` and `#06` cleanly so zero stray snackbars or mid-transition frames remained, and stored copies in both `notice_101/docs/screenshots/` and `Draft/deliverables/screenshots/`.
+  5. Recorded a 30-second interactive demo video (`Draft/deliverables/notice_101_demo_30s.mp4`) covering 5s skeleton loading, feed, in-place expand + attachment chip, filter chips, swipe + Undo, Debug Fail Switch rollback + Retry, Bengali toggle, and Dark Mode.
+  6. Uploaded both final APKs directly to Google Drive folder **`notice_101 App 10MS`** and verified via `gdrive readonly ls`:
+     - `Notice101-v1.0.0-release.apk` (`51.6 MB`, Drive ID: `1ziWooNo4SX5PvRyrUqpxajramftkzDbm`)
+     - `Notice101-v1.0.0-debug.apk` (`184.1 MB`, Drive ID: `1H6SvKQWqy1FMVS_DapF5wvIHYUrVu0Pp`)
+  7. Authored the complete final `README.md`, completed all checklists in `PROJECT_ROADMAP.md`, and logged Entry #7 in `AI_USAGE_LOG.md`.
+
+- **Files Created / Modified:**
+  - Modified `android/app/src/main/AndroidManifest.xml` (`INTERNET` permission + `https`/`http` `<queries>`).
+  - Created `docs/screenshots/01_loading_skeleton.png` through `07_dark_mode_bangla.png`.
+  - Updated `README.md`, `PROJECT_ROADMAP.md`, and `AI_USAGE_LOG.md`.
+  - Archived submission deliverables outside Git at `Draft/deliverables/` (`Notice101-v1.0.0-release.apk`, `Notice101-v1.0.0-debug.apk`, `notice_101_demo_30s.mp4`, and `screenshots/`).
+
+- **Technical Decisions & Rationale:**
+  - Always installing and visually inspecting the actual Release APK on a real emulator (rather than trusting Debug runs alone) caught the missing release-only `INTERNET` permission before submission.
+  - Kept `.apk` and `.mp4` binaries strictly outside the Git repository (`Draft/deliverables/`, Google Drive, and GitHub Releases) to keep repository size lean and clean.
+
+- **Verification Result:**
+  - Google Drive APKs Verified: **PASS** (`Notice101-v1.0.0-release.apk` & `Notice101-v1.0.0-debug.apk` confirmed via `gdrive readonly ls`).
+  - All 7 Screenshots Visually Verified: **PASS** (0 overlaps, 0 overflows, crisp Light/Dark & EN/BN rendering).
+  - Final quality gate (`dart format`, `flutter analyze`, `flutter test`), security scan, `main` push, `v1.0.0` release tag, and live emulator readiness: **Verified in final step below**.
