@@ -20,17 +20,17 @@
 
 ---
 
-## Live 30-Second Demo Video & Download APKs
+## Download APKs & Live 30-Second Demo Video
 
 Every required assessment deliverable is immediately accessible from the links below (all Google Drive links are publicly viewable with link sharing enabled):
 
 | Deliverable | Direct Link | Details |
 | :--- | :--- | :--- |
+| **Android APKs (Google Drive)** | [Open `notice_101 App 10MS` Folder](https://drive.google.com/drive/folders/1cFLsj1eSVHCl5ASnhYrlH2yRC-OZXW7A?usp=sharing) | `Notice101-v1.0.0-release.apk` (`51.6 MB`) & `Notice101-v1.0.0-debug.apk` (`184.1 MB`) |
+| **GitHub Releases (`v1.0.0`)** | [Download from GitHub Releases](https://github.com/saidur1004/notice_101/releases/tag/v1.0.0) | Auto-built & published via GitHub Actions CI/CD on tag `v1.0.0` |
 | **30-Second Screen Recording (Watch Online)** | [Watch `notice_101_demo_30s.mp4` on Google Drive](https://drive.google.com/file/d/1GEDCDYuRWwAvmUejaD1DGPM2c97EiZCx/view?usp=sharing) | Full HD 30s walkthrough (5s skeleton, feed, in-place expand + attachment, filters, swipe undo, debug rollback + retry, Bangla & Dark mode) |
 | **Screen Record Folder (Google Drive)** | [Open `Screen Record` Folder](https://drive.google.com/drive/folders/1Suyi-tIMuW2Hn2xD66bnc6QMdd5C8-Yf) | Dedicated Drive folder for the demo recording (`5.41 MB`) |
 | **In-Repo Demo Copy** | [`docs/demo/notice_101_demo_30s.mp4`](docs/demo/notice_101_demo_30s.mp4) | Direct repository copy (`5.41 MB`, under 10 MB) |
-| **Android APKs (Google Drive)** | [Open `notice_101 App 10MS` Folder](https://drive.google.com/drive/folders/1cFLsj1eSVHCl5ASnhYrlH2yRC-OZXW7A?usp=sharing) | `Notice101-v1.0.0-release.apk` (`51.6 MB`) & `Notice101-v1.0.0-debug.apk` (`184.1 MB`) |
-| **GitHub Releases (`v1.0.0`)** | [Download from GitHub Releases](https://github.com/saidur1004/notice_101/releases/tag/v1.0.0) | Auto-built & published via GitHub Actions CI/CD on tag `v1.0.0` |
 
 ---
 
