@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/network/connectivity_checker.dart';
+import '../../domain/repositories/notice_debug_controls.dart';
 import '../models/notice_dto.dart';
 import 'notice_local_datasource.dart';
 
@@ -24,7 +25,7 @@ import 'notice_local_datasource.dart';
 /// - Deterministic one-shot debug failure flag ([failNextRequestOnce]) with
 ///   zero random failures.
 /// - Real offline detection via [ConnectivityChecker].
-class NoticeMockDioAdapter implements HttpClientAdapter {
+class NoticeMockDioAdapter implements HttpClientAdapter, NoticeDebugControls {
   NoticeMockDioAdapter({
     required this._localDataSource,
     required this._connectivityChecker,
@@ -61,12 +62,19 @@ class NoticeMockDioAdapter implements HttpClientAdapter {
 
   /// Deterministic one-shot debug flag. When set to `true`, the very next
   /// `GET` or `POST` request fails once with HTTP 500 and resets to `false`.
+  @override
   bool get failNextRequestOnce => _failNextRequestOnce;
 
+  @override
   set failNextRequestOnce(bool value) {
     if (_failNextRequestOnce == value) return;
     _failNextRequestOnce = value;
     onFailNextRequestOnceChanged?.call(value);
+  }
+
+  @override
+  void setOnFailNextRequestOnceChanged(void Function(bool isArmed)? listener) {
+    onFailNextRequestOnceChanged = listener;
   }
 
   /// Resets the in-memory dataset so the next request re-hydrates from the

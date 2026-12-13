@@ -194,3 +194,48 @@
   - Google Drive Folder Verification: **PASS** (`notice_101 App 10MS`, `owner`/`writer` confirmed, `anyoneWithLink` reader active).
   - Lightweight Emulator Verification: **PASS** (`Notice101_Pixel_6a` listed by `emulator.exe -list-avds` and `flutter emulators`; `WHPX(10.0.26300)` verified usable).
   - `dart format --output=none --set-exit-if-changed .`, `flutter analyze`, `flutter test`, hygiene check, Git push, and GitHub Actions CI trigger: **Verified in commit step below**.
+
+---
+
+## Entry #5 — Riverpod State Management, Optimistic UI, Rollback, Double-Tap Protection & State Tests
+
+- **Date:** 2026-12-14
+- **Phase / Task:** Phase 4 (Step 4) — Riverpod Codegen State Management, Clean DI Wiring & Comprehensive Controller Unit Tests
+- **AI Tool / Agent:** Antigravity Coding Agent
+- **Prompt / Instruction Summary:**
+  - Implement Riverpod codegen providers under `lib/features/notices/presentation/providers/` with zero direct imports from the `data/` layer (strictly depending only on `domain/` interfaces):
+    - `notice_providers.dart`: `@Riverpod(keepAlive: true)` `noticeRepository` and `DebugFailureController` synced with one-shot failure auto-reset.
+    - `notice_board_state.dart`: `@freezed` immutable `NoticeBoardState` (`allNotices`, `selectedFilter`, `expandedNoticeIds`, `inFlightNoticeIds`, `isMarkingAllRead`, `isRefreshing`, `feedbackEvent`) + computed `filteredNotices`, `unreadCount`, `hasUnread`.
+    - `notice_board_controller.dart`: `@riverpod` `NoticesController` supporting initial 5s load, smooth pull-to-refresh, filter switching, `toggleNoticeExpandAndRead` (optimistic read + double-tap protection + rollback + Retry), `markAllAsRead` (optimistic + partial rollback on failure), and `toggleReadWithUndo` + Undo (bonus swipe).
+  - Run `build_runner`, write thorough unit tests in `test/features/notices/presentation/notice_board_controller_test.dart`, update `PROJECT_ROADMAP.md` & `AI_USAGE_LOG.md`, verify `dart format`, `flutter analyze`, and `flutter test`, commit, and push to `origin/main`.
+
+- **AI Actions Performed:**
+  1. Added `NoticeDebugControls` interface in `domain/repositories/` and updated `NoticeMockDioAdapter` to implement it, allowing `DebugFailureController` to observe one-shot auto-resets cleanly without touching the data layer.
+  2. Created Composition Root `lib/core/di/app_dependencies.dart` and wired `AppDependencies.createOverrides(prefs)` into `ProviderScope` in `lib/main.dart`, keeping `presentation/` 100% decoupled from `data/`.
+  3. Implemented `notice_providers.dart`, `notice_board_state.dart` (with sealed `@freezed` `NoticeFeedbackEvent` carrying monotonic `eventId`s), and `notice_board_controller.dart` (`NoticesController` with `ref.mounted` guards after async gaps and latest-state reads during concurrent mutations).
+  4. Executed `dart run build_runner build` generating `notice_providers.g.dart`, `notice_board_state.freezed.dart`, and `notice_board_controller.g.dart`.
+  5. Authored 9 deterministic unit tests in `test/features/notices/presentation/notice_board_controller_test.dart` using `Completer`s to assert immediate optimistic states before API completion, double-tap blocking, exact single & partial rollbacks, Retry & Undo flows, smooth refresh, and Debug Switch auto-reset.
+  6. Verified `0` `data/` imports anywhere in `lib/features/notices/presentation/`, `dart format .`, `flutter analyze`, and `flutter test -r expanded`.
+
+- **Files Created / Modified:**
+  - Created `lib/features/notices/domain/repositories/notice_debug_controls.dart`.
+  - Created `lib/core/di/app_dependencies.dart`.
+  - Created `lib/features/notices/presentation/providers/notice_providers.dart` (+ `.g.dart`).
+  - Created `lib/features/notices/presentation/providers/notice_board_state.dart` (+ `.freezed.dart`).
+  - Created `lib/features/notices/presentation/providers/notice_board_controller.dart` (+ `.g.dart`).
+  - Modified `lib/features/notices/data/datasources/notice_mock_dio_adapter.dart` and `lib/main.dart`.
+  - Created `test/features/notices/presentation/notice_board_controller_test.dart`.
+  - Updated `PROJECT_ROADMAP.md` and `AI_USAGE_LOG.md`.
+
+- **Technical Decisions & Rationale:**
+  - Used a Composition Root (`AppDependencies.createOverrides`) in `lib/core/di/` combined with a Domain `NoticeDebugControls` interface so **zero** files inside `lib/features/notices/presentation/` ever import `lib/features/notices/data/`.
+  - Read `state.value` freshly after every `await` (guarded by `ref.mounted`) during optimistic persistence and rollback so concurrent actions on different notices never clobber each other's state.
+  - Modeled `NoticeFeedbackEvent` as a sealed Freezed union with a monotonically increasing `eventId` so repeated identical failures reliably trigger one-shot UI SnackBars via `ref.listen`.
+  - Preserved existing notices (`isRefreshing: true`) during pull-to-refresh while transitioning to `AsyncError` on refresh failure so evaluators can verify the full Error State + Retry flow via the Debug Fail Switch or offline toggle.
+
+- **Verification Result:**
+  - Presentation-to-Data Import Audit: **PASS** (`0` imports from `data/` in `lib/features/notices/presentation/`).
+  - `dart run build_runner build`: **PASS** (`Exit code 0`, 5 outputs generated cleanly).
+  - `dart format .`: **PASS** (`Exit code 0`).
+  - `flutter analyze`: **PASS** (`Exit code 0`, `No issues found!`).
+  - `flutter test -r expanded`: **PASS** (`Exit code 0`, `24/24` tests passed — 9 new controller/state tests + 15 existing tests).

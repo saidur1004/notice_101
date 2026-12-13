@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/constants/app_constants.dart';
+import 'core/di/app_dependencies.dart';
 import 'core/localization/app_locales.dart';
 import 'core/localization/locale_keys.dart';
 import 'core/router/app_router.dart';
@@ -21,7 +22,7 @@ Future<void> main() async {
       path: AppLocales.translationsPath,
       fallbackLocale: AppLocales.fallbackLocale,
       child: ProviderScope(
-        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+        overrides: AppDependencies.createOverrides(prefs),
         child: const Notice101App(),
       ),
     ),

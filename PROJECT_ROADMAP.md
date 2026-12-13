@@ -167,14 +167,12 @@ notice_101/
 - [x] Created production-grade GitHub Actions workflow `.github/workflows/flutter_ci_cd.yml` (CI on every `main` push/PR + automated `Notice101-<tag>-debug.apk` & `Notice101-<tag>-release.apk` GitHub Releases upload **only** on `v*` version tags).
 - [x] Added **Download APK (Google Drive & GitHub Releases)** section to `README.md`.
 
-### Phase 4: State Management (Riverpod Codegen + Optimistic UI & Rollback)
-- Build `NoticesNotifier` (`@riverpod`) managing `AsyncValue<List<Notice>>`, expanded notice ID, active filter (`All` / `Unread` / Category), and in-flight operation locks (double-tap protection).
-- Implement optimistic `openAndMarkAsRead(String id)`:
-  - Expand card immediately.
-  - If unread and not already in-flight, mark read optimistically and decrement unread badge immediately.
-  - Call repository; on failure, roll back `isRead` to `false` and emit a UI event for the friendly snackbar with **Retry**.
-- Implement optimistic `markAllAsRead()` with double-tap guard, rollback on failure, and Retry snackbar.
-- Implement debug switch provider (`failNextRequestOnce`) for deterministic error & rollback demos.
+### Phase 4: State Management (Riverpod Codegen + Optimistic UI & Rollback) *(Completed — Step 4)*
+- [x] Defined Domain-level `NoticeDebugControls` contract and Composition Root `lib/core/di/app_dependencies.dart` wired in `lib/main.dart`, keeping **0** `data/` imports across the entire `presentation/` layer.
+- [x] Implemented `noticeRepositoryProvider`, `noticeDebugControlsProvider`, and `DebugFailureController` (`@Riverpod(keepAlive: true)`) with automatic UI reset after one-shot failures.
+- [x] Built immutable `@freezed` `NoticeBoardState` & `NoticeFeedbackEvent` with computed `filteredNotices`, `unreadCount`, `hasUnread`, `isExpanded`, and `isInFlight`.
+- [x] Built `NoticesController` (`@riverpod` `AsyncNotifier`) supporting initial `5s` load, smooth pull-to-refresh (`800ms`), filter switching, expand-in-place + optimistic mark-as-read with double-tap protection & rollback, optimistic `markAllAsRead` with partial rollback, and bonus swipe `toggleReadWithUndo` + `undoReadToggle`.
+- [x] Generated all Riverpod & Freezed files via `build_runner`, added 9 comprehensive state unit tests (`24/24` total tests passing), verified `flutter analyze` clean, and pushed to `origin/main`.
 
 ### Phase 5: Live Emulator Launch & Presentation Layer (Core UI + Bonus Features)
 - **Mandatory First Action Before Writing UI Code (Locked):**
