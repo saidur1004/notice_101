@@ -48,9 +48,9 @@ app.*.map.json
 .widget_preview/
 
 # Environment variables and secrets
-.env
-.env.*
 !.env.example
 *.jks
 *.keystore
 key.properties
+config.bat
+node_modules
