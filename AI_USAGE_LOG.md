@@ -240,3 +240,54 @@
   - `flutter analyze`: **PASS** (`Exit code 0`, `No issues found!`).
   - `flutter test -r expanded`: **PASS** (`Exit code 0`, `24/24` tests passed — 9 new controller/state tests + 15 existing tests).
   - **CI Parity Fix:** Observed that GitHub Actions' unpinned `channel: stable` ran a newer Flutter SDK than local `3.47.4` and failed on `flutter analyze`. Pinned `flutter-version: '3.47.4'` in `.github/workflows/flutter_ci_cd.yml` and added `invalid_annotation_target: ignore` (standard Freezed + `json_serializable` rule) in `analysis_options.yaml` for deterministic local/CI parity.
+
+---
+
+## Entry #6 — Live Emulator Launch, Complete Single-Screen Notice Board UI, Bonus Features & Widget Tests
+
+- **Date:** 2026-12-14
+- **Phase / Task:** Phase 5 (Step 5) — Requirements Sync, Lightweight Emulator Launch, Full Presentation UI/UX, Widget Tests & Live Verification
+- **AI Tool / Agent:** Antigravity Coding Agent
+- **Prompt / Instruction Summary:**
+  - Re-verify all requirements against `Draft/Assessment Brief.pdf`, both design wireframe PNGs, and `PROJECT_ROADMAP.md`.
+  - Launch the pre-configured lightweight Android Emulator (`Notice101_Pixel_6a`) and keep it running for live verification.
+  - Build the complete responsive, overflow-free (320px compact to large phones) Presentation UI with zero `data/` imports, zero hard-coded text, and zero hard-coded colors:
+    - AppBar (`Notices` / `নোটিশসমূহ`, `Mark all read`, Language Toggle `EN`/`বাং`, Light/Dark Theme Toggle, compact Debug Fail Switch)
+    - Filter Chips (`All`, `Unread` with live unread count badge, `Exams`, `Classes`, `General`)
+    - `NoticeCard` (non-color unread cues: `#E6F6FA` / dark tint surface, left accent strip, coral dot, bold title, `New` badge vs faded read card; smooth `AnimatedSize`/`AnimatedCrossFade` in-place expansion; bonus Attachment Chip via `url_launcher`; bonus Swipe-to-toggle via `Dismissible` with `Undo` snackbar)
+    - All required states: 5s Shimmer Skeleton, Empty (`No notices yet`), Unread Empty (`You're all caught up`), Error + Retry, Pull-to-Refresh, and Rollback Snackbar (`Couldn't mark as read` + `RETRY`).
+  - Verify live on emulator (`flutter run`), write thorough widget tests covering every state and 320px compact Bengali/Dark mode, update roadmap & AI log, verify `dart format`, `flutter analyze`, `flutter test`, commit, and push to `origin/main`.
+
+- **AI Actions Performed:**
+  1. Re-read `Assessment Brief.pdf`, `Design directionAssessment Brief 1.png`, `Design directionAssessment Brief 2.png`, and `PROJECT_ROADMAP.md`.
+  2. Launched `Notice101_Pixel_6a` (`emulator-5554`, WHPX accelerated, ~800 MB RAM) and confirmed full boot (`sys.boot_completed=1`).
+  3. Refined Light Mode `AppSemanticColors.unreadCardBackground` to `#E6F6FA` (exact brief tint) and added localized Debug banner/tooltip keys in `en.json`, `bn.json`, and `locale_keys.dart`.
+  4. Built modular Presentation widgets: `notice_time_formatter.dart`, `notice_filter_bar.dart`, `notice_card.dart`, `notice_skeleton_list.dart`, `notice_empty_state.dart`, `notice_error_state.dart`, and full `notices_screen.dart`.
+  5. Wrote 8 end-to-end UI widget tests in `test/features/notices/presentation/notices_screen_test.dart` (plus updated `test/widget_test.dart`).
+  6. **Caught & Fixed 3 Real Issues During Testing & Live Emulator Build:**
+     - **Riverpod 3 Silent Auto-Retry:** Riverpod 3's default exponential backoff auto-retried failed `NoticesController.build()` calls, hiding deterministic offline/debug Error States. Fixed with `@Riverpod(retry: _disableAutoRetry)` and regenerated `notice_board_controller.g.dart`.
+     - **320px Compact Bengali Overflow (59px):** Caught by our `320x568` + `1.3x` text-scale widget test on `"সব পড়া চিহ্নিত করুন"`. Fixed by wrapping both sub-header row children in `Flexible` with `maxLines: 2` + `TextOverflow.ellipsis`.
+     - **Windows Cross-Drive Kotlin Incremental Cache Crash:** `C:\` Pub Cache vs `D:\` workspace caused Gradle `:shared_preferences_android:compileDebugKotlin` failure. Fixed permanently in `android/gradle.properties` with `kotlin.incremental=false` and memory-friendly `-Xmx3G -XX:MaxMetaspaceSize=1G`.
+  7. Ran `flutter run -d emulator-5554`, captured and visually inspected a live screenshot from `Notice101_Pixel_6a` confirming crisp unread/read visual hierarchy, zero runtime exceptions, and zero RenderFlex overflows.
+
+- **Files Created / Modified:**
+  - Created `lib/features/notices/presentation/widgets/notice_time_formatter.dart`, `notice_filter_bar.dart`, `notice_card.dart`, `notice_skeleton_list.dart`, `notice_empty_state.dart`, `notice_error_state.dart`.
+  - Updated `lib/features/notices/presentation/screens/notices_screen.dart`.
+  - Updated `lib/features/notices/presentation/providers/notice_board_controller.dart` (+ regenerated `.g.dart`).
+  - Updated `lib/core/theme/app_theme_extensions.dart`, `lib/core/localization/locale_keys.dart`, `assets/translations/en.json`, `assets/translations/bn.json`.
+  - Updated `android/gradle.properties`.
+  - Created `test/features/notices/presentation/notices_screen_test.dart` and updated `test/widget_test.dart`.
+  - Updated `PROJECT_ROADMAP.md` and `AI_USAGE_LOG.md`.
+
+- **Technical Decisions & Rationale:**
+  - Used `Dismissible` with `confirmDismiss` returning `false` so swipe gestures trigger optimistic read/unread toggles cleanly without removing cards from the tree prematurely or causing dismissed-widget crashes.
+  - Used `AlwaysScrollableScrollPhysics()` inside `NoticeEmptyState` and `NoticeErrorState` so Pull-to-Refresh remains accessible even when no items are displayed.
+  - Added localized Bengali digit conversion (`০–৯`) in `NoticeDisplayHelper` so relative times and unread count badges feel genuinely native in Bengali mode.
+  - Disabled Riverpod 3's background auto-retry on `NoticesController` so deterministic Error States remain clearly visible until the user taps **Retry**.
+
+- **Verification Result:**
+  - Clean Architecture & Theme Audit: **PASS** (`0` `data/` imports and `0` hardcoded `Color(0x...)` values in `lib/features/notices/presentation/`).
+  - `dart format --output=none --set-exit-if-changed .`: **PASS** (`0 changed`).
+  - `flutter analyze`: **PASS** (`No issues found!`).
+  - `flutter test -r expanded`: **PASS** (`32/32` tests passed — 10 Data/MockAdapter + 3 Domain/JSON + 9 Controller/State + 8 Full Screen Widget + 2 Smoke/Theme tests).
+  - Live Emulator Run (`flutter run -d emulator-5554` on `Notice101_Pixel_6a`): **PASS** (APK built & installed cleanly, visually verified via live screenshot, 0 exceptions, 0 RenderFlex overflows; emulator kept running live).

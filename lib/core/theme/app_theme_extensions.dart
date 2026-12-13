@@ -160,7 +160,7 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
   });
 
   static const AppSemanticColors light = AppSemanticColors(
-    unreadCardBackground: AppColors.lightSurface,
+    unreadCardBackground: AppColors.primaryTintLight,
     readCardBackground: AppColors.lightSurfaceMuted,
     unreadCardBorder: AppColors.lightBorderUnread,
     readCardBorder: AppColors.lightBorderRead,
@@ -168,10 +168,10 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
     readTitleColor: AppColors.lightTextMuted,
     unreadMetaColor: AppColors.lightTextSecondary,
     readMetaColor: AppColors.lightTextMuted,
-    unreadBadgeBackground: AppColors.primaryTintLight,
+    unreadBadgeBackground: AppColors.lightSurface,
     unreadBadgeForeground: AppColors.primary,
     unreadDotColor: AppColors.error,
-    iconContainerUnread: AppColors.primaryTintLight,
+    iconContainerUnread: AppColors.lightSurface,
     iconContainerRead: AppColors.lightBorderRead,
     shimmerBase: AppColors.lightShimmerBase,
     shimmerHighlight: AppColors.lightShimmerHighlight,

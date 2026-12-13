@@ -47,7 +47,11 @@ abstract final class LocaleKeys {
   static const String debugMenuTitle = 'debug_menu_title';
   static const String debugFailNextLoad = 'debug_fail_next_load';
   static const String debugFailNextSave = 'debug_fail_next_save';
+  static const String debugFailNextTooltip = 'debug_fail_next_tooltip';
+  static const String debugArmedBanner = 'debug_armed_banner';
+  static const String debugTurnOff = 'debug_turn_off';
   static const String debugActiveBadge = 'debug_active_badge';
+  static const String statusAllRead = 'status_all_read';
 
   static const String languageToggle = 'language_toggle';
   static const String languageSwitchTooltip = 'language_switch_tooltip';

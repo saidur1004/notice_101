@@ -38,8 +38,12 @@
   "debug_menu_title": "Debug simulation",
   "debug_fail_next_load": "Fail next load once",
   "debug_fail_next_save": "Fail next save once",
+  "debug_fail_next_tooltip": "Fail next load or save once (Debug)",
+  "debug_armed_banner": "Debug: Next load or save will fail once",
+  "debug_turn_off": "Off",
   "debug_active_badge": "Debug",
-  "language_toggle": "বাংলা",
+  "status_all_read": "All read",
+  "language_toggle": "বাং",
   "language_switch_tooltip": "Switch to Bengali",
   "theme_switch_tooltip": "Toggle light or dark mode",
   "placeholder_subtitle": "Core theme, localization, and routing are configured."

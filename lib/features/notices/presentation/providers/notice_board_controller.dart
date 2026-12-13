@@ -8,6 +8,11 @@ import 'notice_providers.dart';
 
 part 'notice_board_controller.g.dart';
 
+/// Disables Riverpod 3's silent exponential-backoff auto-retry so deterministic
+/// Error States (offline or one-shot Debug Fail Switch) remain visible until
+/// the user explicitly taps Retry.
+Duration? _disableAutoRetry(int retryCount, Object error) => null;
+
 /// Main Riverpod `AsyncNotifier` orchestrating Notice 101 state:
 /// - Initial fetch (`5s` delay for skeleton loading verification)
 /// - Pull-to-refresh (`800ms` delay, keeping previous data visible while refreshing)
@@ -15,7 +20,7 @@ part 'notice_board_controller.g.dart';
 /// - Expand-in-place + optimistic mark-as-read with double-tap protection and rollback
 /// - Optimistic mark-all-read with partial rollback on failure
 /// - Bonus swipe toggle read/unread with Undo snackbar event
-@riverpod
+@Riverpod(retry: _disableAutoRetry)
 class NoticesController extends _$NoticesController {
   int _nextEventId = 0;
 

@@ -174,25 +174,14 @@ notice_101/
 - [x] Built `NoticesController` (`@riverpod` `AsyncNotifier`) supporting initial `5s` load, smooth pull-to-refresh (`800ms`), filter switching, expand-in-place + optimistic mark-as-read with double-tap protection & rollback, optimistic `markAllAsRead` with partial rollback, and bonus swipe `toggleReadWithUndo` + `undoReadToggle`.
 - [x] Generated all Riverpod & Freezed files via `build_runner`, added 9 comprehensive state unit tests (`24/24` total tests passing), verified `flutter analyze` clean, and pushed to `origin/main`.
 
-### Phase 5: Live Emulator Launch & Presentation Layer (Core UI + Bonus Features)
-- **Mandatory First Action Before Writing UI Code (Locked):**
-  - Immediately launch the pre-configured lightweight emulator **`Notice101_Pixel_6a`** (`flutter emulators --launch Notice101_Pixel_6a`) as soon as Step 5 begins and keep it running throughout UI/UX development so the live app can be observed in real time without lag.
-- Build `NoticesScreen` matching the wireframe layout:
-  - Header with localized title, unread count badge, `Mark all read` action, plus unobtrusive controls for Language (`EN`/`BN`), Theme (Light/Dark), and Debug Switch menu.
-  - Filter chip row (`All`, `Unread`, plus category chips `Exams`, `Classes`, `General`).
-  - `RefreshIndicator` for pull-to-refresh.
-- Build `NoticeCard` with animated **in-place expansion** (no separate detail screen):
-  - Clear non-color unread cues (bold title, `New` badge, category icon contrast).
-  - Read items visually faded back.
-- Implement all three required fetch states:
-  1. **Loading State:** `Shimmer` skeleton list visible during the 5-second initial delay.
-  2. **Empty State:** General empty state (`No notices yet`) and Unread filter empty state (`You're all caught up`).
-  3. **Error State:** Friendly error view with **Retry** button (verifiable via both Debug Fail Switch and offline mode).
-- Friendly rollback snackbar (`Couldn't mark as read` + `RETRY`), never exposing raw error strings.
-- Bonus features:
-  - Category filter chips (`Exams`, `Classes`, `General`).
-  - Swipe to mark read / unread with snackbar **Undo**.
-  - Clickable Attachment chip opening URLs safely via `url_launcher`.
+### Phase 5: Live Emulator Launch & Presentation Layer (Core UI + Bonus Features) *(Completed — Step 5)*
+- [x] Synced requirements against `Assessment Brief.pdf`, both wireframe PNGs, and `PROJECT_ROADMAP.md`.
+- [x] Launched lightweight emulator **`Notice101_Pixel_6a`** (`emulator-5554`, ~800 MB RAM) and verified live rendering via `flutter run -d emulator-5554` with zero runtime exceptions or RenderFlex overflows.
+- [x] Implemented `NoticesScreen` matching the wireframe layout: AppBar (`Notices`, compact Debug Fail Switch with active banner, `EN`/`বাং` language toggle, Light/Dark theme toggle), unread summary + `Mark all read` button, wrapping `NoticeFilterBar` (`All`, `Unread` with live count badge, `Exams`, `Classes`, `General`), and `RefreshIndicator` pull-to-refresh.
+- [x] Implemented `NoticeCard` with non-color unread cues (`#E6F6FA` / dark tint surface, left accent strip, coral dot, bold title, `New` badge), faded read state, smooth in-place expansion (`AnimatedSize` + `AnimatedCrossFade`), clickable Attachment Chip (`url_launcher`), and horizontal Swipe-to-toggle (`Dismissible` with `confirmDismiss`) + Undo snackbar.
+- [x] Implemented all required fetch & feedback states: `NoticeSkeletonList` (5s `Shimmer`), `NoticeEmptyState` (`No notices yet` & `You're all caught up`), `NoticeErrorState` (`Couldn't load notices` + `Retry` for offline & debug failure), and dark floating rollback snackbar (`Couldn't mark as read` + `RETRY`).
+- [x] Resolved Riverpod 3 silent auto-retry (`@Riverpod(retry: _disableAutoRetry)`), 320px Bengali text-scale overflow (`Flexible`), and Windows cross-drive Kotlin incremental cache crash (`kotlin.incremental=false`).
+- [x] Added 8 comprehensive UI widget tests (`32/32` total tests passing), verified `0` data imports & `0` hardcoded colors in `presentation/`, `dart format`, `flutter analyze`, and pushed to `origin/main`.
 
 ### Phase 6: Final Delivery, Testing, CI/CD & Releases
 - Complete Widget & Integration tests covering all UI states, optimistic updates, rollback, expand-in-place, and compact-screen overflow checks.

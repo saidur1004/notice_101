@@ -39,7 +39,7 @@ final class NoticesControllerProvider
     : super(
         from: null,
         argument: null,
-        retry: null,
+        retry: _disableAutoRetry,
         name: r'noticesControllerProvider',
         isAutoDispose: true,
         dependencies: null,
@@ -54,7 +54,7 @@ final class NoticesControllerProvider
   NoticesController create() => NoticesController();
 }
 
-String _$noticesControllerHash() => r'af14668a9fa284c60eac7bcb923e1a4fbd57cb8e';
+String _$noticesControllerHash() => r'fac240bf42c95e8c012bfb671bada9451bbdb5d4';
 
 /// Main Riverpod `AsyncNotifier` orchestrating Notice 101 state:
 /// - Initial fetch (`5s` delay for skeleton loading verification)

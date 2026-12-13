@@ -2,13 +2,35 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-
 import 'package:notice_101/core/localization/app_locales.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
 import 'package:notice_101/core/theme/app_theme_extensions.dart';
 import 'package:notice_101/core/theme/theme_mode_provider.dart';
+import 'package:notice_101/features/notices/domain/entities/notice.dart';
+import 'package:notice_101/features/notices/domain/repositories/notice_repository.dart';
+import 'package:notice_101/features/notices/presentation/providers/notice_providers.dart';
 import 'package:notice_101/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class _SmokeNoticeRepository implements NoticeRepository {
+  @override
+  Future<List<Notice>> getNotices({
+    bool unreadOnly = false,
+    bool isInitialLoad = false,
+  }) async => const <Notice>[];
+
+  @override
+  Future<int> markAllAsRead() async => 0;
+
+  @override
+  Future<Notice> markAsRead(String id) => throw UnimplementedError();
+
+  @override
+  Future<Notice> markAsUnread(String id) => throw UnimplementedError();
+
+  @override
+  Future<void> resetMockData() async {}
+}
 
 void main() {
   setUpAll(() async {
@@ -32,7 +54,12 @@ void main() {
         path: AppLocales.translationsPath,
         fallbackLocale: AppLocales.fallbackLocale,
         child: ProviderScope(
-          overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(prefs),
+            noticeRepositoryProvider.overrideWithValue(
+              _SmokeNoticeRepository(),
+            ),
+          ],
           child: const Notice101App(),
         ),
       ),
