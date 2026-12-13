@@ -239,3 +239,4 @@
   - `dart format .`: **PASS** (`Exit code 0`).
   - `flutter analyze`: **PASS** (`Exit code 0`, `No issues found!`).
   - `flutter test -r expanded`: **PASS** (`Exit code 0`, `24/24` tests passed — 9 new controller/state tests + 15 existing tests).
+  - **CI Parity Fix:** Observed that GitHub Actions' unpinned `channel: stable` ran a newer Flutter SDK than local `3.47.4` and failed on `flutter analyze`. Pinned `flutter-version: '3.47.4'` in `.github/workflows/flutter_ci_cd.yml` and added `invalid_annotation_target: ignore` (standard Freezed + `json_serializable` rule) in `analysis_options.yaml` for deterministic local/CI parity.
