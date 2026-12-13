@@ -160,6 +160,13 @@ notice_101/
 - [x] Implement `NoticeRepositoryImpl` syncing Mock Dio API with local storage.
 - [x] Run `dart run build_runner build`, write comprehensive unit tests, verify with `dart format`, `flutter analyze`, and `flutter test`, and commit to `origin/main`.
 
+### Phase 3.5: DevOps, CI/CD, Lightweight Emulator & Google Drive Setup *(Completed)*
+- [x] Verified Google Drive plugin authentication (`saidurworkplace2@gmail.com`) and confirmed `owner` / `writer` upload access + `anyoneWithLink` public reader sharing on target folder **`notice_101 App 10MS`** (`https://drive.google.com/drive/folders/1cFLsj1eSVHCl5ASnhYrlH2yRC-OZXW7A?usp=sharing`).
+- [x] Audited host PC hardware (`AMD Ryzen 5 PRO 5650GE` 6C/12T, `13.9 GB` usable RAM / `6.88 GB` free, `WHPX 10.0.26300` hardware acceleration enabled).
+- [x] Created optimized lightweight AVD **`Notice101_Pixel_6a`** (`Notice101 Pixel 6a (Lightweight)`: 2 GB RAM, 4 vCPU cores, `hw.gpu.mode=auto`, 1080×2400 @ 420 dpi, `android-37.1` `google_apis_ps16k` `x86_64`, fast boot enabled) — verified via `flutter emulators`.
+- [x] Created production-grade GitHub Actions workflow `.github/workflows/flutter_ci_cd.yml` (CI on every `main` push/PR + automated `Notice101-<tag>-debug.apk` & `Notice101-<tag>-release.apk` GitHub Releases upload **only** on `v*` version tags).
+- [x] Added **Download APK (Google Drive & GitHub Releases)** section to `README.md`.
+
 ### Phase 4: State Management (Riverpod Codegen + Optimistic UI & Rollback)
 - Build `NoticesNotifier` (`@riverpod`) managing `AsyncValue<List<Notice>>`, expanded notice ID, active filter (`All` / `Unread` / Category), and in-flight operation locks (double-tap protection).
 - Implement optimistic `openAndMarkAsRead(String id)`:
@@ -169,10 +176,9 @@ notice_101/
 - Implement optimistic `markAllAsRead()` with double-tap guard, rollback on failure, and Retry snackbar.
 - Implement debug switch provider (`failNextRequestOnce`) for deterministic error & rollback demos.
 
-### Phase 5: Lightweight Emulator Preparation & Presentation Layer (Core UI + Bonus Features)
-- **Pre-UI Emulator Setup (Right before UI/UX implementation):**
-  - Inspect host PC RAM and CPU configuration.
-  - If no suitable lightweight Android Emulator exists, create and launch an optimized AVD (e.g., `Medium_Phone` or `Pixel_6a`, 2GB–3GB RAM, hardware acceleration enabled) so the PC stays responsive without lag or freezing during live UI verification.
+### Phase 5: Live Emulator Launch & Presentation Layer (Core UI + Bonus Features)
+- **Mandatory First Action Before Writing UI Code (Locked):**
+  - Immediately launch the pre-configured lightweight emulator **`Notice101_Pixel_6a`** (`flutter emulators --launch Notice101_Pixel_6a`) as soon as Step 5 begins and keep it running throughout UI/UX development so the live app can be observed in real time without lag.
 - Build `NoticesScreen` matching the wireframe layout:
   - Header with localized title, unread count badge, `Mark all read` action, plus unobtrusive controls for Language (`EN`/`BN`), Theme (Light/Dark), and Debug Switch menu.
   - Filter chip row (`All`, `Unread`, plus category chips `Exams`, `Classes`, `General`).
@@ -192,11 +198,12 @@ notice_101/
 
 ### Phase 6: Final Delivery, Testing, CI/CD & Releases
 - Complete Widget & Integration tests covering all UI states, optimistic updates, rollback, expand-in-place, and compact-screen overflow checks.
-- Set up GitHub Actions CI/CD workflow (`.github/workflows/flutter_ci_cd.yml`):
-  - Runs `flutter analyze` and `flutter test` on every push to catch bugs and layout overflows early.
-  - On pushing a release version tag (e.g., `v1.0.0`) at project completion, automatically builds `Notice101-v1.0.0-debug.apk` and `Notice101-v1.0.0-release.apk` and attaches them to GitHub Releases.
-- Build both `Notice101-v1.0.0-debug.apk` and `Notice101-v1.0.0-release.apk` locally for easy upload to Google Drive.
-- Finalize `README.md` (run guide, architecture & key decisions, trade-offs, future work, and AI usage log).
+- **Automated GitHub Releases (Locked — Final Tag Only):**
+  - `.github/workflows/flutter_ci_cd.yml` runs `flutter pub get`, `build_runner`, `dart format`, `flutter analyze`, and `flutter test` on every `main` push/PR.
+  - **Only once at final completion**, push version tag `v1.0.0` so GitHub Actions automatically builds and publishes `Notice101-v1.0.0-debug.apk` and `Notice101-v1.0.0-release.apk` to [GitHub Releases](https://github.com/saidur1004/notice_101/releases).
+- **Direct Google Drive Final APK Upload (Locked — Final Step Only):**
+  - **Only in Step 6 after all UI & testing pass** (never on intermediate commits), build `Notice101-v1.0.0-release.apk` and `Notice101-v1.0.0-debug.apk` locally and upload both directly to the verified Google Drive folder **`notice_101 App 10MS`** (`https://drive.google.com/drive/folders/1cFLsj1eSVHCl5ASnhYrlH2yRC-OZXW7A?usp=sharing`) via `gdrive mutate upload`.
+- Finalize `README.md` (run guide, architecture & key decisions, trade-offs, future work, screenshots, and AI usage log).
 - Capture screenshots of every state on one phone + record a 30-second demo video.
 - Final repository verification, version tag push (`v1.0.0`), and submission readiness check.
 

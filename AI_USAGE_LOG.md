@@ -157,3 +157,40 @@
   - `dart format .`: **PASS** (`Exit code 0`, 0 unformatted diffs remaining).
   - `flutter analyze`: **PASS** (`Exit code 0`, `No issues found!`).
   - `flutter test -r expanded`: **PASS** (`Exit code 0`, `15/15` tests passed: 10 Mock Adapter/Repository/Persistence/Offline/Rollback tests + 3 Domain/JSON tests + 2 Widget/Theme tests).
+
+---
+
+## Entry #4 — Google Drive Access Verification, Lightweight Android Emulator (`Notice101_Pixel_6a`) & GitHub Actions CI/CD
+
+- **Date:** 2026-12-14
+- **Phase / Task:** Phase 3.5 — Infrastructure & Automation Setup (Google Drive, Lightweight AVD, GitHub Actions CI/CD, README & Roadmap)
+- **AI Tool / Agent:** Antigravity Coding Agent
+- **Prompt / Instruction Summary:**
+  - Verify Google Drive connection and upload permissions for target folder `https://drive.google.com/drive/folders/1cFLsj1eSVHCl5ASnhYrlH2yRC-OZXW7A?usp=sharing`, lock final-step-only APK upload (`Notice101-v1.0.0-release.apk` & `Notice101-v1.0.0-debug.apk`) in `PROJECT_ROADMAP.md`, and add a professional **Download APK (Google Drive & GitHub Releases)** section to `README.md`.
+  - Inspect host PC RAM, CPU, and Hypervisor status; inspect existing AVDs; create a smooth lightweight Android Emulator (`2GB–3GB RAM`, hardware graphics acceleration) if none exists, and lock launching it at the start of Step 5 in `PROJECT_ROADMAP.md`.
+  - Create `.github/workflows/flutter_ci_cd.yml` running CI (`flutter pub get`, `build_runner`, `dart format`, `flutter analyze`, `flutter test`) on every `main` push/PR and auto-building + uploading named Debug & Release APKs via `softprops/action-gh-release@v2` only on `v*` version tags.
+  - Format, run security check, commit, push to `origin/main`, and verify the GitHub Actions CI job starts cleanly.
+
+- **AI Actions Performed:**
+  1. Checked Google Drive plugin auth (`list_plugin_accounts`) confirming active OAuth connection as `saidurworkplace2@gmail.com` with full Drive scope.
+  2. Verified target folder `1cFLsj1eSVHCl5ASnhYrlH2yRC-OZXW7A` via `gdrive readonly info --json`: confirmed folder name **`notice_101 App 10MS`**, user role **`owner`** (`writer` upload permission), and `anyoneWithLink` public `reader` sharing.
+  3. Audited host hardware specs: `AMD Ryzen 5 PRO 5650GE with Radeon Graphics` (6 cores / 12 logical threads), `13.9 GB` usable RAM (`6.88 GB` free), `WHPX(10.0.26300)` hardware acceleration verified usable, Android SDK at `C:\Users\saidu\AppData\Local\Android\Sdk`, Emulator `37.1.11.0`, system image `android-37.1\google_apis_ps16k\x86_64`, and `pixel_6a` skin installed.
+  4. Created optimized lightweight AVD **`Notice101_Pixel_6a`** (`hw.ramSize=2048`, `vm.heapSize=256`, `hw.cpu.ncore=4`, `hw.gpu.enabled=yes`, `hw.gpu.mode=auto`, 1080×2400 @ 420 dpi, `fastboot.forceFastBoot=yes`) and verified recognition via both `emulator.exe -list-avds` and `flutter emulators`.
+  5. Authored `.github/workflows/flutter_ci_cd.yml` with two jobs (`ci` with `contents: read` on all `main` pushes/PRs/tags; `release_apk` with `contents: write` gated strictly by `startsWith(github.ref, 'refs/tags/v')` using `softprops/action-gh-release@v2`).
+  6. Updated `README.md` with CI status badge, architecture summary, **Download APK (Google Drive & GitHub Releases)** table, run/test commands, and links to `PROJECT_ROADMAP.md` & `AI_USAGE_LOG.md`.
+  7. Updated `PROJECT_ROADMAP.md` locking Step 5 live emulator launch (`Notice101_Pixel_6a`) and Step 6 final-only Google Drive + GitHub Releases APK publishing.
+
+- **Files Created / Modified:**
+  - Created `.github/workflows/flutter_ci_cd.yml`.
+  - Updated `README.md`, `PROJECT_ROADMAP.md`, and `AI_USAGE_LOG.md`.
+  - Created local Android AVD configuration outside repository: `%USERPROFILE%\.android\avd\Notice101_Pixel_6a.ini` and `Notice101_Pixel_6a.avd\config.ini`.
+
+- **Technical Decisions & Rationale:**
+  - Configured `Notice101_Pixel_6a` with `2048 MB` RAM and `4` of `12` logical threads + WHPX hardware GPU acceleration (`auto`), leaving ~4.8 GB free host RAM so Windows, IDE, and Flutter stay lag-free while running a crisp 1080×2400 Pixel 6a display.
+  - Scoped GitHub Actions permissions strictly per job (`contents: read` for CI, `contents: write` only for `release_apk`) and gated APK builds to `refs/tags/v*` so everyday commits remain fast and lightweight.
+  - Kept Google Drive CLI operations strictly `readonly` during verification; actual APK upload (`gdrive mutate upload`) is deferred to Step 6 after final verification.
+
+- **Verification Result:**
+  - Google Drive Folder Verification: **PASS** (`notice_101 App 10MS`, `owner`/`writer` confirmed, `anyoneWithLink` reader active).
+  - Lightweight Emulator Verification: **PASS** (`Notice101_Pixel_6a` listed by `emulator.exe -list-avds` and `flutter emulators`; `WHPX(10.0.26300)` verified usable).
+  - `dart format --output=none --set-exit-if-changed .`, `flutter analyze`, `flutter test`, hygiene check, Git push, and GitHub Actions CI trigger: **Verified in commit step below**.
