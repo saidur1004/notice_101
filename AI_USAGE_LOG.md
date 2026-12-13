@@ -111,3 +111,49 @@
   - `flutter analyze`: **PASS** (`Exit code 0`, `No issues found!`).
   - `flutter test`: **PASS** (`Exit code 0`, 2/2 tests passed — including 320x568 compact-screen render test and Light/Dark `ThemeExtension` verification).
   - Security & Hygiene Scan: **PASS** (0 leaked secrets, 0 `Draft` files included, 0 `com.example` references in code/config).
+
+---
+
+## Entry #3 — Domain & Data Layer: 12 Mock Notices, Freezed Models, Mock Dio Adapter & Local Persistence
+
+- **Date:** 2026-12-14
+- **Phase / Task:** Phase 3 (Step 3) — Roadmap Update, Mock Dataset, Domain & Data Layer Implementation, Unit Tests & Git Push
+- **AI Tool / Agent:** Antigravity Coding Agent
+- **Prompt / Instruction Summary:**
+  - Update `PROJECT_ROADMAP.md` to add lightweight Android Emulator setup before UI/UX (Step 5) and GitHub Actions CI/CD + version-tagged APK release workflow (`v1.0.0` debug & release APKs) + local APK build plan in Step 6.
+  - Create `assets/mock/notices_mock.json` with 12 English & Bengali notices (preserving starter items `n_001`–`n_005` and adding 7 realistic EdTech/10MS notices `n_006`–`n_012`, balanced read/unread mix, ISO-8601 timestamps, and optional attachment metadata).
+  - Build Domain layer (`Notice` Freezed entity with localization helpers, `NoticeFilter`, typed `NoticeException`, and `NoticeRepository` interface).
+  - Build Data layer (`NoticeDto` + `NoticesResponseDto` with Freezed + `json_serializable`, `NoticeLocalDataSource` with `SharedPreferences`, `ConnectivityChecker`, custom `NoticeMockDioAdapter` supporting all 5 endpoints, `failNextRequestOnce` deterministic one-shot failure flag, offline detection, and `NoticeRepositoryImpl`).
+  - Run `build_runner`, author unit tests for Domain, Mock Dio Adapter, one-shot rollback integrity, offline detection, and local storage persistence across restart, verify with `dart format .`, `flutter analyze`, and `flutter test`, commit, and push to `origin/main`.
+
+- **AI Actions Performed:**
+  1. Updated `PROJECT_ROADMAP.md` with Phase 5 lightweight AVD check/launch steps and Phase 6 GitHub Actions CI/CD + APK release strategy, and aligned `AppConstants.mockNoticesAssetPath` to `assets/mock/notices_mock.json`.
+  2. Authored `assets/mock/notices_mock.json` with 12 bilingual notices (6 unread, 6 read; 4 `exams`, 4 `classes`, 4 `general`; 5 notices with attachment URLs and bilingual labels).
+  3. Implemented Domain layer: `notice.dart` (`NoticeCategory`, `@freezed` `Notice`), `notice_filter.dart`, `notice_exception.dart`, and `notice_repository.dart`.
+  4. Implemented Core network utilities (`connectivity_checker.dart`, `dio_factory.dart`) and Data layer (`notice_dto.dart`, `notice_local_datasource.dart`, `notice_mock_dio_adapter.dart`, `notice_repository_impl.dart`).
+  5. Ran `dart run build_runner build` to generate Freezed and `json_serializable` files (`notice.freezed.dart`, `notice_dto.freezed.dart`, `notice_dto.g.dart`).
+  6. Authored 13 new unit tests across `notice_entity_and_filter_test.dart` and `notice_repository_and_mock_adapter_test.dart`.
+  7. Identified and fixed 8 analyzer findings on first pass: added exhaustive handling for `DioExceptionType.transformTimeout` (introduced in Dio `5.11.1`), adopted Dart `3.13` private named initializing formals (`required this._field`), removed a redundant `dart:typed_data` import, and simplified `simulateEmptyResponse` to a plain public field.
+  8. Re-verified `dart format .`, `flutter analyze`, `flutter test`, ran hygiene check, committed, and pushed to `origin/main`.
+
+- **Files Created / Modified:**
+  - Modified `PROJECT_ROADMAP.md`, `AI_USAGE_LOG.md`, `lib/core/constants/app_constants.dart`.
+  - Created `assets/mock/notices_mock.json`.
+  - Created `lib/core/network/connectivity_checker.dart`, `lib/core/network/dio_factory.dart`.
+  - Created `lib/features/notices/domain/entities/notice.dart` (+ `.freezed.dart`), `notice_filter.dart`, `notice_exception.dart`, and `lib/features/notices/domain/repositories/notice_repository.dart`.
+  - Created `lib/features/notices/data/models/notice_dto.dart` (+ `.freezed.dart`, `.g.dart`).
+  - Created `lib/features/notices/data/datasources/notice_local_datasource.dart`, `notice_mock_dio_adapter.dart`.
+  - Created `lib/features/notices/data/repositories/notice_repository_impl.dart`.
+  - Created `test/features/notices/domain/notice_entity_and_filter_test.dart` and `test/features/notices/data/notice_repository_and_mock_adapter_test.dart`.
+
+- **Technical Decisions & Rationale:**
+  - Persisted both `read` and `unread` override sets in `SharedPreferences` so that both marking an unread notice read AND swiping a default-read notice back to unread survive full app restarts.
+  - Updated local storage strictly **after** Dio mock mutations succeed (`HTTP 200`), guaranteeing that failed saves leave both in-memory and persisted states untouched for clean optimistic UI rollback.
+  - Kept Mock Dio wire payloads strictly aligned with the brief's API contract (`{ server_time, notices }`, `{ id, is_read }`, `{ updated }`) while supporting ISO-8601 and legacy `HH:mm:ss` timestamp parsing in `NoticeDto.toDomain()`.
+  - Abstracted `ConnectivityChecker` behind an interface with a `dart:io` DNS lookup implementation so real devices detect offline mode while tests remain 100% deterministic.
+
+- **Verification Result:**
+  - `dart run build_runner build`: **PASS** (`Exit code 0`, 8 outputs built cleanly).
+  - `dart format .`: **PASS** (`Exit code 0`, 0 unformatted diffs remaining).
+  - `flutter analyze`: **PASS** (`Exit code 0`, `No issues found!`).
+  - `flutter test -r expanded`: **PASS** (`Exit code 0`, `15/15` tests passed: 10 Mock Adapter/Repository/Persistence/Offline/Rollback tests + 3 Domain/JSON tests + 2 Widget/Theme tests).

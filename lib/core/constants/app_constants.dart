@@ -2,7 +2,9 @@
 abstract final class AppConstants {
   // Mock API timing
   static const Duration initialLoadDelay = Duration(seconds: 5);
+  static const Duration refreshLoadDelay = Duration(milliseconds: 800);
   static const Duration mutationDelay = Duration(milliseconds: 500);
+  static const Duration connectivityCheckTimeout = Duration(seconds: 2);
 
   // Mock API endpoints
   static const String baseUrl = 'https://mock.notice101.local';
@@ -22,7 +24,7 @@ abstract final class AppConstants {
 
   // Asset paths
   static const String translationsPath = 'assets/translations';
-  static const String mockNoticesAssetPath = 'assets/mock/notices.json';
+  static const String mockNoticesAssetPath = 'assets/mock/notices_mock.json';
 
   // Filter & category identifiers
   static const String filterAll = 'all';

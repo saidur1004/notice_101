@@ -104,7 +104,8 @@ Data (Freezed DTO Models, Dio Mock DataSource, Local DataSource, Repository Impl
 ```text
 notice_101/
 ├── assets/
-│   ├── mock/                         # notices.json (12 bilingual notices)
+│   ├── icon/                         # app_icon.png (custom launcher icon)
+│   ├── mock/                         # notices_mock.json (12 bilingual notices)
 │   └── translations/                 # en.json, bn.json
 ├── lib/
 │   ├── core/
@@ -152,19 +153,12 @@ notice_101/
 - [x] Configure `go_router` (`/`) pointing to placeholder `NoticesScreen` and wrap `lib/main.dart` with `EasyLocalization` + `ProviderScope`.
 - [x] Run security/hygiene check, `.gitignore` verification, `dart format`, `flutter analyze`, `flutter test`, and initial Git commit.
 
-### Phase 3: Domain & Data Layer (Models, Mock API, Local Persistence)
-- Create `assets/mock/notices.json` with 12 English & Bengali notices (including the 5 starter items + 7 additional items, some with attachments).
-- Implement `Notice` domain entity (`freezed`) and `NoticeRepository` interface.
-- Implement `NoticeModel` (`freezed` + `json_serializable`) and entity mapper.
-- Build custom Dio `HttpClientAdapter` Mock Adapter supporting:
-  - `GET /notices` -> `200 { server_time, notices: [...] }`
-  - `GET /notices?filter=unread` -> `200 { server_time, notices: [...] }`
-  - `POST /notices/{id}/read` -> `200 { id, is_read: true }`
-  - `POST /notices/read-all` -> `200 { updated: <count> }`
-  - Optional unread/toggle endpoint for swipe-to-unread bonus feature.
-  - Configurable response delay and deterministic debug flags (`failNextLoad`, `failNextSave`).
-  - In-memory read-flag persistence synced with `SharedPreferences` via `NoticeLocalDataSource`.
-- Run `dart run build_runner build --delete-conflicting-outputs` and verify codegen.
+### Phase 3: Domain & Data Layer (Models, Mock API, Local Persistence) *(Completed — Step 3)*
+- [x] Create `assets/mock/notices_mock.json` with 12 English & Bengali notices (preserving the 5 starter notices `n_001`–`n_005` + adding 7 realistic EdTech/10MS notices `n_006`–`n_012` with balanced read/unread flags and optional attachment links).
+- [x] Implement Domain layer (`Notice` Freezed entity with locale helpers, `NoticeFilter` enum, `NoticeException`, and `NoticeRepository` interface).
+- [x] Implement Data layer (`NoticeDto` Freezed + `json_serializable` model with `toDomain()` mapper, `NoticeLocalDataSource` using `SharedPreferences`, `ConnectivityChecker`, and custom `NoticeMockDioAdapter` supporting `GET /notices`, `GET /notices?filter=unread`, `POST /notices/{id}/read`, `POST /notices/{id}/unread`, `POST /notices/read-all`, `failNextRequestOnce` one-shot debug flag, offline detection, and `5s` initial / `500ms` mutation delays).
+- [x] Implement `NoticeRepositoryImpl` syncing Mock Dio API with local storage.
+- [x] Run `dart run build_runner build`, write comprehensive unit tests, verify with `dart format`, `flutter analyze`, and `flutter test`, and commit to `origin/main`.
 
 ### Phase 4: State Management (Riverpod Codegen + Optimistic UI & Rollback)
 - Build `NoticesNotifier` (`@riverpod`) managing `AsyncValue<List<Notice>>`, expanded notice ID, active filter (`All` / `Unread` / Category), and in-flight operation locks (double-tap protection).
@@ -173,41 +167,38 @@ notice_101/
   - If unread and not already in-flight, mark read optimistically and decrement unread badge immediately.
   - Call repository; on failure, roll back `isRead` to `false` and emit a UI event for the friendly snackbar with **Retry**.
 - Implement optimistic `markAllAsRead()` with double-tap guard, rollback on failure, and Retry snackbar.
-- Implement debug switch provider (`failNextLoad`, `failNextSave`) for deterministic error & rollback demos.
+- Implement debug switch provider (`failNextRequestOnce`) for deterministic error & rollback demos.
 
-### Phase 5: Presentation Layer — Core UI & Required States
+### Phase 5: Lightweight Emulator Preparation & Presentation Layer (Core UI + Bonus Features)
+- **Pre-UI Emulator Setup (Right before UI/UX implementation):**
+  - Inspect host PC RAM and CPU configuration.
+  - If no suitable lightweight Android Emulator exists, create and launch an optimized AVD (e.g., `Medium_Phone` or `Pixel_6a`, 2GB–3GB RAM, hardware acceleration enabled) so the PC stays responsive without lag or freezing during live UI verification.
 - Build `NoticesScreen` matching the wireframe layout:
   - Header with localized title, unread count badge, `Mark all read` action, plus unobtrusive controls for Language (`EN`/`BN`), Theme (Light/Dark), and Debug Switch menu.
-  - Filter chip row (`All`, `Unread`, plus category chips).
+  - Filter chip row (`All`, `Unread`, plus category chips `Exams`, `Classes`, `General`).
   - `RefreshIndicator` for pull-to-refresh.
 - Build `NoticeCard` with animated **in-place expansion** (no separate detail screen):
   - Clear non-color unread cues (bold title, `New` badge, category icon contrast).
   - Read items visually faded back.
 - Implement all three required fetch states:
-  1. **Loading State:** `Shimmer` skeleton list matching wireframe.
+  1. **Loading State:** `Shimmer` skeleton list visible during the 5-second initial delay.
   2. **Empty State:** General empty state (`No notices yet`) and Unread filter empty state (`You're all caught up`).
-  3. **Error State:** Friendly error illustration/icon, message, and **Retry** button.
+  3. **Error State:** Friendly error view with **Retry** button (verifiable via both Debug Fail Switch and offline mode).
 - Friendly rollback snackbar (`Couldn't mark as read` + `RETRY`), never exposing raw error strings.
+- Bonus features:
+  - Category filter chips (`Exams`, `Classes`, `General`).
+  - Swipe to mark read / unread with snackbar **Undo**.
+  - Clickable Attachment chip opening URLs safely via `url_launcher`.
 
-### Phase 6: Bonus Features
-- **Category Filter Chips:** `Exams`, `Classes`, `General` integrated seamlessly with `All` and `Unread`.
-- **Swipe to Mark Read / Unread with Undo:** Swipe gesture on notice cards with optimistic update, rollback on failure, and snackbar **Undo**.
-- **Attachment Chip:** Display attachment chip on notices with `attachmentUrl`, launching safely via `url_launcher` with graceful error feedback.
-
-### Phase 7: Testing & Quality Assurance
-- Unit tests:
-  - `NoticeMockAdapter` & `NoticeRepositoryImpl` (endpoints, delay, debug failure flags, local persistence merge).
-  - `NoticesNotifier` (initial load, filtering, optimistic mark-as-read, double-tap protection, rollback on failure, mark-all-read rollback).
-- Widget tests:
-  - Loading skeleton, Empty state, Unread-caught-up state, Error state + Retry.
-  - Expand-in-place behavior and unread badge countdown.
-- Static checks: `flutter analyze` (zero warnings/errors) and `dart format --output=none --set-exit-if-changed .`.
-
-### Phase 8: Documentation, Media & GitHub Submission
-- Write comprehensive `README.md` (how to run, architecture & key decisions, what was cut/scoped, what would be done with more time, link/reference to `AI_USAGE_LOG.md`).
-- Capture screenshots of every screen/state on one phone (Light & Dark, EN & BN, Loading, Empty, Error, Expanded, Rollback).
-- Record a 30-second demo screen recording showing all core flows.
-- Initialize Git repository, review `.gitignore`, make clean feature-wise commits (3+ meaningful commits), and push to public GitHub repository `notice-101` after explicit user approval.
+### Phase 6: Final Delivery, Testing, CI/CD & Releases
+- Complete Widget & Integration tests covering all UI states, optimistic updates, rollback, expand-in-place, and compact-screen overflow checks.
+- Set up GitHub Actions CI/CD workflow (`.github/workflows/flutter_ci_cd.yml`):
+  - Runs `flutter analyze` and `flutter test` on every push to catch bugs and layout overflows early.
+  - On pushing a release version tag (e.g., `v1.0.0`) at project completion, automatically builds `Notice101-v1.0.0-debug.apk` and `Notice101-v1.0.0-release.apk` and attaches them to GitHub Releases.
+- Build both `Notice101-v1.0.0-debug.apk` and `Notice101-v1.0.0-release.apk` locally for easy upload to Google Drive.
+- Finalize `README.md` (run guide, architecture & key decisions, trade-offs, future work, and AI usage log).
+- Capture screenshots of every state on one phone + record a 30-second demo video.
+- Final repository verification, version tag push (`v1.0.0`), and submission readiness check.
 
 ---
 

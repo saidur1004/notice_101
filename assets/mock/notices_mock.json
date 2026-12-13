@@ -1,0 +1,139 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "2026-12-14T00:05:00+06:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "2026-12-13T11:59:59+06:00",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "2026-12-13T23:30:00+06:00",
+      "is_read": false,
+      "attachment_url": "https://10minuteschool.com/academic/",
+      "attachment_label_en": "Model Test Guidelines",
+      "attachment_label_bn": "মডেল টেস্ট নির্দেশিকা"
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "2026-12-11T17:30:00+06:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "2026-12-12T19:00:00+06:00",
+      "is_read": true,
+      "attachment_url": "https://10minuteschool.com/skills/",
+      "attachment_label_en": "Watch Recording",
+      "attachment_label_bn": "রেকর্ডিং দেখুন"
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Final exam routine published",
+      "title_bn": "চূড়ান্ত পরীক্ষার রুটিন প্রকাশিত হয়েছে",
+      "body_en": "The HSC 2026 final preparation exam routine is now live. Check your subject dates and reporting time carefully.",
+      "body_bn": "এইচএসসি ২০২৬ চূড়ান্ত প্রস্তুতি পরীক্ষার রুটিন প্রকাশিত হয়েছে। আপনার বিষয়ের তারিখ ও উপস্থিতির সময় ভালোভাবে দেখে নিন।",
+      "published_at": "2026-12-14T00:15:00+06:00",
+      "is_read": false,
+      "attachment_url": "https://10minuteschool.com/academic/",
+      "attachment_label_en": "View Exam Routine",
+      "attachment_label_bn": "পরীক্ষার রুটিন দেখুন"
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "Physics doubt-solving live session",
+      "title_bn": "পদার্থবিজ্ঞান প্রশ্নোত্তর লাইভ ক্লাস",
+      "body_en": "Join tonight's special Physics Chapter 4 doubt-solving session at 8:30 PM with your practice sheet questions.",
+      "body_bn": "আজ রাত ৮:৩০ টায় পদার্থবিজ্ঞান ৪র্থ অধ্যায়ের বিশেষ প্রশ্নোত্তর লাইভ সেশনে প্র্যাকটিস শিটসহ যোগ দিন।",
+      "published_at": "2026-12-13T21:15:00+06:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "exams",
+      "title_en": "Weekly quiz results are out",
+      "title_bn": "সাপ্তাহিক কুইজের ফলাফল প্রকাশিত",
+      "body_en": "Weekly Chemistry Quiz 5 results and answer explanations are now available in your performance dashboard.",
+      "body_bn": "সাপ্তাহিক রসায়ন কুইজ ৫-এর ফলাফল ও ব্যাখ্যাসহ উত্তরমালা আপনার পারফরম্যান্স ড্যাশবোর্ডে যুক্ত হয়েছে।",
+      "published_at": "2026-12-12T14:20:00+06:00",
+      "is_read": true
+    },
+    {
+      "id": "n_009",
+      "category": "general",
+      "title_en": "Monthly fee reminder",
+      "title_bn": "মাসিক ফি পরিশোধের অনুস্মারক",
+      "body_en": "Please complete your December batch installment by the 20th to keep uninterrupted access to live classes and notes.",
+      "body_bn": "লাইভ ক্লাস ও লেকচার শিট নিরবচ্ছিন্নভাবে চালিয়ে যেতে ২০ ডিসেম্বরের মধ্যে ডিসেম্বর মাসের কিস্তি পরিশোধ করুন।",
+      "published_at": "2026-12-13T16:40:00+06:00",
+      "is_read": false
+    },
+    {
+      "id": "n_010",
+      "category": "classes",
+      "title_en": "Lecture sheet uploaded for Biology",
+      "title_bn": "জীববিজ্ঞানের লেকচার শিট আপলোড হয়েছে",
+      "body_en": "Annotated slides and chapter summary notes for Genetics & Evolution have been added to your course resources.",
+      "body_bn": "জিনতত্ত্ব ও বিবর্তন অধ্যায়ের গুরুত্বপূর্ণ নোট ও স্লাইড আপনার কোর্স রিসোর্সে যুক্ত করা হয়েছে।",
+      "published_at": "2026-12-10T18:10:00+06:00",
+      "is_read": true,
+      "attachment_url": "https://10minuteschool.com/academic/",
+      "attachment_label_en": "Download Lecture Sheet",
+      "attachment_label_bn": "লেকচার শিট ডাউনলোড করুন"
+    },
+    {
+      "id": "n_011",
+      "category": "exams",
+      "title_en": "Scholarship mock test registration",
+      "title_bn": "বৃত্তি মক টেস্টের নিবন্ধন শুরু",
+      "body_en": "Register before Friday midnight for the National Scholarship Mock Test. Top 50 scorers receive full course scholarships.",
+      "body_bn": "জাতীয় বৃত্তি মক টেস্টে অংশ নিতে শুক্রবার রাত ১২টার আগে নিবন্ধন করুন। সেরা ৫০ জন শিক্ষার্থী সম্পূর্ণ কোর্স বৃত্তি পাবেন।",
+      "published_at": "2026-12-13T19:45:00+06:00",
+      "is_read": false,
+      "attachment_url": "https://10minuteschool.com/",
+      "attachment_label_en": "Register Now",
+      "attachment_label_bn": "নিবন্ধন করুন"
+    },
+    {
+      "id": "n_012",
+      "category": "general",
+      "title_en": "Study group mentor hours updated",
+      "title_bn": "স্টাডি গ্রুপ মেন্টর সময়সূচি হালনাগাদ",
+      "body_en": "Dedicated mentor support hours are now extended until 11 PM every weekday to help you prepare for upcoming tests.",
+      "body_bn": "আসন্ন পরীক্ষার প্রস্তুতির জন্য প্রতি কর্মদিবসে রাত ১১টা পর্যন্ত মেন্টর সাপোর্ট সময় বাড়ানো হয়েছে।",
+      "published_at": "2026-12-09T10:00:00+06:00",
+      "is_read": true
+    }
+  ]
+}
